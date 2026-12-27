@@ -1,0 +1,1 @@
+{"dependencies":{"@stellar/stellar-sdk":"^13.0.0"},"description":"LENV — encontre a variante certa perto de você, reserve e prove que pagou.","name":"lenv","private":true,"scripts":{"demo":"node demo.mjs","start":"node server.mjs"},"type":"module","version":"0.1.0"}
