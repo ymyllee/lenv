@@ -1,103 +1,60 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="gelo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LENV — encontre perto de você</title>
+  <title>LENV — Encontre. Compre. Receba.</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topo">
-    <div class="logo" aria-label="LENV">
-      <span class="logo-l">L</span>
-      <span class="logo-relogio" aria-hidden="true"></span>
-      <strong>LENV</strong>
-    </div>
-    <div class="busca">
-      <input id="busca" type="search" placeholder="Buscar produto ou variante…" autocomplete="off" />
-      <button id="btn-camera" title="Identificar produto por foto" aria-label="Identificar produto por foto">📷</button>
-    </div>
-    <span class="local" id="local">📍 Rio de Janeiro</span>
-  </header>
+  <!-- LOGIN (uma tela só; painel lateral no PC) -->
+  <section id="view-login" class="login-wrap" hidden>
+    <aside class="login-side hud" aria-hidden="true">
+      <div class="logo logo-grande"><span class="logo-mark"></span><span class="logo-nome">LENV</span></div>
+      <p class="login-tagline">Encontre. Compre. Receba.</p>
+      <ul class="login-destaques" id="login-destaques"></ul>
+    </aside>
+    <div class="login-card hud" id="login-card"></div>
+  </section>
 
-  <main>
-    <!-- INÍCIO -->
-    <section id="view-inicio" class="view ativa">
-      <div class="categorias" id="categorias"></div>
-      <h2>Para você</h2>
-      <div class="grade" id="grade"></div>
-      <p class="vazio" id="grade-vazia" hidden>Nenhum produto com estoque encontrado para essa busca.</p>
-    </section>
-
-    <!-- PRODUTO -->
-    <section id="view-produto" class="view">
-      <button class="voltar" data-voltar>← Voltar</button>
-      <div id="produto-detalhe"></div>
-    </section>
-
-    <!-- CHECKOUT -->
-    <section id="view-checkout" class="view">
-      <button class="voltar" data-voltar>← Voltar</button>
-      <div id="checkout-detalhe"></div>
-    </section>
-
-    <!-- CART BUDDY -->
-    <section id="view-cartbuddy" class="view">
-      <h2>Cart Buddy</h2>
-      <p class="sub">Cadastre o que você quer e por quanto. A gente monitora as lojas da LENV e avisa quando o preço entrar no seu teto. Orçamento de demonstração, sem custódia.</p>
-      <form id="form-intencao" class="cartao form">
-        <label>Produto
-          <select id="intencao-produto" required></select>
-        </label>
-        <label>Preço-alvo (R$)
-          <input id="intencao-alvo" type="number" min="1" step="0.01" required />
-        </label>
-        <label>Teto autorizado (R$)
-          <input id="intencao-teto" type="number" min="1" step="0.01" required />
-        </label>
-        <label>Modo
-          <select id="intencao-modo">
-            <option value="manual">Manual — confirmo em até 10 min</option>
-            <option value="automatico">Automático — reserva dentro do teto</option>
-          </select>
-        </label>
-        <button class="primario" type="submit">Monitorar</button>
+  <!-- APP -->
+  <div id="app" hidden>
+    <header class="topo">
+      <div class="logo"><span class="logo-mark"></span><span class="logo-texto"><strong>LENV</strong><small>Encontre. Compre. Receba.</small></span></div>
+      <form class="busca" id="form-busca" role="search">
+        <span class="selo-ia" title="Busca por necessidade">IA</span>
+        <input id="busca" type="search" autocomplete="off" />
+        <button type="submit" class="busca-btn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
       </form>
-      <div id="intencoes"></div>
-    </section>
-
-    <!-- PEDIDOS -->
-    <section id="view-pedidos" class="view">
-      <h2>Meus pedidos</h2>
-      <div id="pedidos"></div>
-      <p class="vazio" id="pedidos-vazio">Nenhum pedido ainda. Reserve um produto para começar.</p>
-    </section>
-
-    <!-- ME -->
-    <section id="view-me" class="view">
-      <h2>Me</h2>
-      <div class="cartao">
-        <p><strong>Consumidor</strong> · Rio de Janeiro</p>
-        <p class="sub">Áreas de loja e admin são de demonstração nesta versão, sem autenticação.</p>
+      <div class="topo-acoes">
+        <button class="pill" id="btn-lang" type="button">PT · EN</button>
+        <button class="icon-btn" id="btn-favoritos" type="button" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3 3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.5 0 4.7 1.9 4.7 4.8 0 3.9-3.5 7.2-8.5 11.2Z"/></svg>
+          <span class="selo" id="selo-favoritos" hidden></span>
+        </button>
       </div>
-      <article class="cartao readme">
-        <h3>README — LENV</h3>
-        <p><strong>O problema:</strong> achar a variante específica de um produto perto de você costuma virar peregrinação entre lojas, e marcas e lojas menores perdem para nomes grandes mesmo tendo o item em estoque, mais barato e mais perto.</p>
-        <p><strong>Como funciona:</strong> a busca mostra variantes específicas; ao abrir o produto, você vê as lojas que o têm, com estoque, preço e distância. Abaixo da disponibilidade ficam os recomendados semelhantes, com o índice de semelhança decomposto. Você reserva por 10 minutos, paga e recebe um código de uso único para retirar na loja ou receber em casa.</p>
-        <p><strong>Pagamento Stellar (testnet):</strong> no checkout, escolha Stellar, pague 1 XLM de teste para o endereço da loja com o memo único do pedido e toque em verificar. O servidor confere destino + memo + valor no Horizon e só então libera o código. Sem pagamento confirmado, sem código.</p>
-        <p><strong>Real × demonstração:</strong> reais são a verificação Stellar na testnet, a reserva com retenção de estoque e o código de uso único. Demonstração: catálogo, lojas e avaliações fictícias, Pix/cartão sem cobrança e áreas de loja/admin sem login.</p>
-      </article>
-    </section>
-  </main>
+    </header>
 
-  <nav class="nav">
-    <button data-view="inicio" class="ativa">Início</button>
-    <button data-view="cartbuddy">Cart Buddy <span class="selo" id="selo-cartbuddy" hidden></span></button>
-    <button data-view="pedidos">Pedidos</button>
-    <button data-view="me">Me</button>
-  </nav>
+    <main id="main">
+      <section id="view-inicio" class="view"></section>
+      <section id="view-produto" class="view"></section>
+      <section id="view-carrinho" class="view"></section>
+      <section id="view-checkout" class="view"></section>
+      <section id="view-cartbuddy" class="view"></section>
+      <section id="view-pedidos" class="view"></section>
+      <section id="view-me" class="view"></section>
+      <section id="view-loja" class="view"></section>
+      <section id="view-admin" class="view"></section>
+      <section id="view-juizes" class="view"></section>
+    </main>
 
-  <div class="toast" id="toast" hidden></div>
+    <nav class="hotbar" id="hotbar" aria-label="Navegação principal"></nav>
+    <nav class="hotbar hotbar-loja" id="hotbar-loja" aria-label="Navegação da loja" hidden></nav>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status"></div>
   <script src="app.js"></script>
 </body>
 </html>
